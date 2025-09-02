@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For You ♾️❤️</title>
+<style>
+  :root{
+    --bg1:#ffeaf1;
+    --bg2:#e9f6ff;
+    --bg3:#fff7e6;
+    --ink:#3b2f2f;
+    --accent:#ff6b9a;
+    --gold:#ff8fb1;
+    --shadow: 0 10px 30px rgba(0,0,0,.15);
+  }
+  body{
+    margin:0;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    background: radial-gradient(1200px 800px at 10% -10%, var(--bg1), transparent 60%),
+                radial-gradient(1200px 800px at 110% 110%, var(--bg2), transparent 60%),
+                radial-gradient(800px 600px at 50% 120%, var(--bg3), transparent 60%),
+                #fff;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:var(--ink);
+    overflow:hidden;
+  }
+
+  .card{
+    width:min(720px, 92vw);
+    background:#fff;
+    border-radius:24px;
+    box-shadow: var(--shadow);
+    padding:28px 28px 22px;
+    position:relative;
+    backdrop-filter: blur(2px);
+  }
+
+  .necklace{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:-90px;
+    margin-bottom:10px;
+    position:relative;
+  }
+  .infinity{
+    width:160px; height:80px;
+    filter: drop-shadow(0 0 22px rgba(255,120,180,.55));
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+  @keyframes glowPulse{
+    0% { filter: drop-shadow(0 0 6px rgba(255,120,180,.35)); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 30px rgba(255,90,150,.95)); transform: scale(1.03); }
+    100% { filter: drop-shadow(0 0 6px rgba(255,120,180,.35)); transform: scale(1); }
+  }
+
+  .sparkle{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .sparkle i{ position:absolute; width:6px; height:6px; border-radius:50%; background:radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.65) 35%, rgba(255,255,255,0) 70%); opacity:.9; animation: twinkle linear infinite; }
+
+  h1{ text-align:center; font-size:1.65rem; margin:8px 0 10px; letter-spacing:.3px; }
+
+  .note{
+    font-size:1.08rem;
+    line-height:1.65;
+    background:linear-gradient(180deg, #fff, #fff7fb 60%, #fff);
+    border:1px solid #f5dcea;
+    border-radius:16px;
+    padding:18px;
+    position:relative;
+  }
+  .note::before{ content:"💌"; position:absolute; top:-16px; left:18px; font-size:22px; }
+
+  .type{ white-space:pre-wrap; border-right:3px solid rgba(0,0,0,.35); animation: caret 1s steps(1) infinite; min-height:8ch; padding-right:6px; }
+  @keyframes caret{ 50%{ border-color: transparent } }
+
+  .sig{ margin-top:14px; font-style:italic; text-align:right; }
+
+  .actions{ display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+  button{ appearance:none; border:none; cursor:pointer; padding:10px 14px; border-radius:12px; font-weight:600; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+  .btn-heart{ background: #ffecf3; }
+  .btn-play{ background:#eef7ff; }
+
+  .hearts{ position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+  .heart{ position:absolute; font-size:16px; opacity:.85; animation: floatUp linear forwards; filter: drop-shadow(0 2px 6px rgba(0,0,0,.15)); }
+  @keyframes floatUp{ to { transform: translateY(-120vh) rotate(12deg); opacity:0; } }
+
+  .center-controls{ display:flex; gap:10px; justify-content:center; margin-top:14px; }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } .type{ border-right:none; } }
+</style>
+</head>
+<body>
+
+  <div class="hearts" aria-hidden="true"></div>
+
+  <main class="card" role="main" aria-label="Love note card">
+    <div class="necklace" aria-hidden="true">
+      <div class="chain" style="position:absolute; top:-40px; width:86%; height:90px;">
+        <svg viewBox="0 0 600 160" width="100%" height="100%" aria-hidden="true"><path d="M6,40 C120,120 480,-20 594,40" stroke="#c9c9c9" stroke-width="2" fill="none" stroke-dasharray="4 6" opacity="0.7"/></svg>
+      </div>
+
+      <!-- Infinity pendant with stronger glow -->
+      <svg class="infinity" viewBox="0 0 120 54" aria-label="Infinity pendant">
+        <defs>
+          <linearGradient id="goldShine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ff6fa0"/>
+            <stop offset="50%" stop-color="#ffd1dc"/>
+            <stop offset="100%" stop-color="#ff6fa0"/>
+          </linearGradient>
+        </defs>
+        <path d="M15,27 C15,10 40,10 60,27 C80,44 105,44 105,27 C105,10 80,10 60,27 C40,44 15,44 15,27Z" stroke="url(#goldShine)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </svg>
+
+      <div class="sparkle"></div>
+    </div>
+
+    <h1>For My Baby Girl Elisa ♾️</h1>
+
+    <div class="note" aria-live="polite">
+      <div class="type" id="typewriter"></div>
+      <div class="sig" id="signature"></div>
+    </div>
+
+    <div class="center-controls">
+      <button id="playMusicBtn" class="btn-play" aria-label="Toggle music">🔊 Play Music</button>
+      <button id="readAgain" class="btn-heart" aria-label="Read again">🔁 Read Again</button>
+    </div>
+
+    <div class="actions" style="opacity:0.9;">
+      <button class="btn-heart" id="moreHearts" aria-label="Release more hearts">❤️ More Hearts</button>
+      <button class="btn-play" id="shine" aria-label="Make it sparkle">✨ Shine</button>
+    </div>
+  </main>
+
+<script>
+/* --- Letter text (exact final words) --- */
+const message = `Hey Love, my sweet baby girl Elisa 💖,
+
+I got you this infinity necklace because it reminds me of us, something that shouldn’t end because I want our love to go on forever. Every time you wear it, I hope it reminds you of me and how deeply I care about you. You’re not just my favorite person, you’re my everything and my forever. I love you. Always remember that, my baby girl.
+
+Always yours,
+Kobbyyy 💕`;
+
+/* Typewriter */
+const el = document.getElementById('typewriter');
+const sig = document.getElementById('signature');
+let chars = [...message];
+let i = 0;
+let typingTimer = null;
+
+function startTyping() {
+  el.textContent = '';
+  sig.textContent = '';
+  chars = [...message];
+  i = 0;
+  function step(){
+    if(i < chars.length){
+      el.textContent += chars[i++];
+      const delay = 12 + Math.random()*26;
+      typingTimer = setTimeout(step, delay);
+    } else {
+      typingTimer = setTimeout(()=> sig.textContent = '', 200);
+    }
+  }
+  step();
+  // show sign after short pause
+  setTimeout(()=> sig.textContent = "Always yours,\nKobbyyy 💕", message.length * 0.02 + 600);
+}
+
+startTyping();
+
+document.getElementById('readAgain').addEventListener('click', ()=>{
+  clearTimeout(typingTimer);
+  startTyping();
+});
+
+/* Hearts generator */
+const heartsLayer = document.querySelector('.hearts');
+function spawnHeart(x = Math.random()*window.innerWidth, speed = 9000 + Math.random()*6000){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = Math.random() < .5 ? '💗' : '❤️';
+  const size = 16 + Math.random()*28;
+  h.style.left = (x - size/2) + 'px';
+  h.style.bottom = '-30px';
+  h.style.fontSize = size + 'px';
+  h.style.animationDuration = (speed/1000) + 's';
+  heartsLayer.appendChild(h);
+  const drift = (Math.random()-.5)*80;
+  h.animate([{ transform: 'translateY(0) translateX(0)', opacity:.9 }, { transform: `translateY(-120vh) translateX(${drift}px)`, opacity:0 }], { duration: speed, easing:'linear' });
+  setTimeout(()=> h.remove(), speed);
+}
+let heartTimer = setInterval(()=> spawnHeart(), 900);
+document.getElementById('moreHearts').addEventListener('click', ()=>{ for(let k=0;k<24;k++){ setTimeout(()=> spawnHeart(Math.random()*innerWidth, 6000 + Math.random()*4000), k*40); } });
+
+/* Sparkles */
+const sparkleHost = document.querySelector('.sparkle');
+function sparkleBurst(){
+  for(let i=0;i<18;i++){
+    const s = document.createElement('i');
+    s.style.left = (45 + Math.random()*30) + '%';
+    s.style.bottom = (20 + Math.random()*20) + '%';
+    const d = 4000 + Math.random()*3000;
+    s.style.animationDuration = (d/1000) + 's';
+    sparkleHost.appendChild(s);
+    setTimeout(()=> s.remove(), d);
+  }
+}
+document.getElementById('shine').addEventListener('click', sparkleBurst);
+setTimeout(sparkleBurst, 900);
+
+/* Respect reduced-motion */
+const mediaReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+function toggleMotion(e){
+  if(e.matches){ clearInterval(heartTimer); } else { heartTimer = setInterval(()=> spawnHeart(), 900); }
+}
+mediaReduce.addEventListener?.('change', toggleMotion);
+toggleMotion(mediaReduce);
+
+/* --- Gentle guitar-like ambient using Web Audio API --- */
+let audioCtx, masterGain, isPlaying=false;
+
+function createGuitarTexturalLoop(){
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.08; // very soft by default
+  masterGain.connect(audioCtx.destination);
+
+  // create a gentle arpeggio using plucked-tone approach (noise burst filtered + lowpass)
+  const baseNotes = [220.00, 261.63, 329.63, 392.00]; // A3, C4, E4, G4
+  let idx = 0;
+
+  function pluck(time, freq){
+    // create noise burst
+    const bufferSize = audioCtx.sampleRate * 0.15;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for(let i=0;i<bufferSize;i++) data[i] = (Math.random()*2-1) * Math.exp(-i/(bufferSize/8));
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+
+    // filter to shape like a pluck
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = Math.max(800, freq*6);
+    lp.Q.value = 1;
+
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(0.6, time + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + 1.4);
+
+    // slight pitch using playbackRate
+    noise.connect(lp);
+    lp.connect(gain);
+    gain.connect(masterGain);
+
+    noise.start(time);
+    noise.stop(time + 1.5);
+  }
+
+  // gentle organ-like pad underneath using oscillator with slow detune
+  const osc = audioCtx.createOscillator();
+  const oscGain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = 110;
+  oscGain.gain.value = 0.02;
+  const lowLP = audioCtx.createBiquadFilter();
+  lowLP.type = 'lowpass';
+  lowLP.frequency.value = 900;
+  osc.connect(lowLP);
+  lowLP.connect(oscGain);
+  oscGain.connect(masterGain);
+  osc.start();
+
+  // schedule looped plucks
+  function scheduleLoop(){
+    const now = audioCtx.currentTime + 0.05;
+    for(let j=0;j<8;j++){
+      const t = now + j * 0.6;
+      const note = baseNotes[(idx + j) % baseNotes.length] * (Math.random() < 0.2 ? 1/2 : 1);
+      pluck(t, note);
+    }
+    idx = (idx + 1) % baseNotes.length;
+    // loop
+    setTimeout(scheduleLoop, 8 * 600);
+  }
+  scheduleLoop();
+
+  return { ctx: audioCtx, gain: masterGain };
+}
+
+let engine = null;
+function tryAutoPlay(){
+  if(isPlaying) return;
+  try{
+    engine = createGuitarTexturalLoop();
+    isPlaying = true;
+    document.getElementById('playMusicBtn').textContent = '🔊 Music Playing';
+  }catch(e){
+    console.warn('Autoplay blocked or failed', e);
+    document.getElementById('playMusicBtn').textContent = '🔊 Play Music';
+  }
+}
+
+// attempt autoplay on load
+window.addEventListener('load', ()=>{
+  // browsers often block autoplay with sound; try resume or start on a user gesture fallback
+  tryAutoPlay();
+  // if blocked, clicking the Play button will start
+});
+
+document.getElementById('playMusicBtn').addEventListener('click', async ()=>{
+  if(!engine){
+    try{
+      tryAutoPlay();
+      // if audio context is suspended, resume it
+      if(audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+    }catch(e){ console.error(e); }
+  }else{
+    // toggle mute/unmute
+    if(engine.gain.gain.value > 0.001){
+      engine.gain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.2);
+      document.getElementById('playMusicBtn').textContent = '🔈 Music Off';
+    } else {
+      engine.gain.gain.setTargetAtTime(0.08, audioCtx.currentTime, 0.2);
+      document.getElementById('playMusicBtn').textContent = '🔊 Music Playing';
+    }
+  }
+});
+</script>
+</body>
+</html>
